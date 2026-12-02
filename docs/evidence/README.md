@@ -1,5 +1,7 @@
 # Bukti AWS KostCycle
 
+[Verifikasi rilis v6](rilis-v6.md) memuat hasil pengujian deployment terbaru dengan akun demo Stella dan Florencia.
+
 Pemeriksaan dan pengambilan screenshot: 25 November 2026, sekitar 01.38-01.43 WIB. Semua resource berada di AWS Academy Learner Lab, region us-east-1. Pengambilan screenshot hanya membaca status dan hasil tes tersimpan.
 
 | Berkas | Bukti |
@@ -19,6 +21,4 @@ Uji lanjutan pada 2 Desember 2026 mencatat perubahan waktu mulai container Catal
 
 Demo dibatasi sesi AWS melalui preview Cloud9. Tidak ada port 8080 yang dibuka ke internet. RDS demo belum memakai enkripsi penyimpanan, backup otomatis, atau kewajiban TLS; data yang digunakan hanya contoh. Kredensial dan dump SQL tidak termasuk bukti.
 
-[Verifikasi rilis v5](rilis-v5.md) memuat hasil pemeriksaan HTTP, restart, dan pemulihan dari deployment EC2 terbaru, serta hasil uji kelayakan ECS dan CloudWatch.
-
-[Verifikasi rilis v6](rilis-v6.md) memuat hasil pengujian terbaru dengan akun demo Stella dan Florencia.
+[Verifikasi rilis v5](rilis-v5.md) mencatat pengujian sebelum `v6`, termasuk uji kelayakan ECS dan CloudWatch.
