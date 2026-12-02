@@ -64,9 +64,21 @@ Komunikasi dan pemantauan layanan:
 - Timeout HTTP internal dan uji gangguan menunjukkan katalog tetap dapat digunakan saat reservation terputus, selama database tersedia.
 - Workflow GitHub Actions menguji kode dan membangun dua target image. Deployment AWS dijalankan secara manual setelah pengujian berhasil.
 
-## Lingkungan proyek
+## Layanan AWS yang dipakai
 
 Deployment menggunakan akun AWS Academy pada region `us-east-1`. EC2 dibuat melalui lingkungan Cloud9 `KostCycleIDE`; database berada pada RDS `kostcycle-db`. Keduanya berada di akun lab yang sama.
+
+| Layanan AWS | Peran di KostCycle |
+|---|---|
+| Amazon EC2 | Menjalankan dua container Docker, katalog dan reservasi. |
+| Amazon ECR | Menyimpan kedua image privat dengan tag `v6`. |
+| Amazon RDS for MySQL | Menyimpan pengguna, barang, dan reservasi pada instance privat. |
+| AWS Cloud9 | Menyediakan lingkungan kerja dan preview HTTPS dengan sesi AWS aktif. |
+| Amazon VPC dan security groups | Membatasi jalur jaringan ke EC2 dan koneksi MySQL ke RDS. |
+| AWS IAM | Sesi sementara Learner Lab dipakai untuk akses AWS dan pengelolaan image ECR. |
+| Amazon CloudWatch | Menampilkan metrik `DatabaseConnections` dari RDS. Log aplikasi tersedia melalui Docker. |
+
+### Komponen aplikasi
 
 | Bagian | Teknologi | Lokasi |
 |---|---|---|
