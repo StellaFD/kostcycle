@@ -1,0 +1,20 @@
+{
+  "verified_at_utc": "2026-12-02T06:29:08+00:00",
+  "database": "mysql",
+  "images": {
+    "kostcycle-catalog": "kostcycle-catalog:v4",
+    "kostcycle-reservation": "kostcycle-reservation:v4"
+  },
+  "persistence": {
+    "item_id": 13,
+    "same_item_before_and_after": true,
+    "catalog_started_before_utc": "2026-12-02T06:28:27.229872627Z",
+    "catalog_started_after_utc": "2026-12-02T06:29:03.200831425Z"
+  },
+  "failure_recovery": {
+    "reservation_before_stop": 200,
+    "catalog_during_reservation_outage": 200,
+    "reservation_during_outage": 503,
+    "reservation_after_start": 200
+  }
+}

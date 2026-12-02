@@ -24,7 +24,7 @@ Browser memakai HTTPS melalui preview Cloud9. Preview meneruskan koneksi ke port
 - [Design brief PDF](docs/542739_Stella%20Florencia%20Doulim_CC.pdf)
 - [Unduh design brief Word](https://raw.githubusercontent.com/StellaFD/kostcycle/main/docs/542739_Stella%20Florencia%20Doulim_CC.docx)
 - [Diagram arsitektur](docs/arsitektur-kostcycle.png)
-- [Bukti AWS PDF](docs/Bukti_AWS_KostCycle.pdf) dan [screenshot serta hasil tes](docs/evidence/README.md)
+- [Bukti AWS Week 14](docs/Bukti_AWS_KostCycle_Week14.pdf) dan [screenshot serta hasil tes](docs/evidence/README.md)
 
 ## Fitur
 
@@ -109,6 +109,14 @@ node --check app/static/app.js
 ```
 
 Pengujian mencakup CRUD, otorisasi, CSRF, validasi, reservasi sendiri/ganda, pembatalan, penyelesaian, riwayat, dan persaingan dua pemesan. Pengujian SQLite tidak menggantikan verifikasi koneksi dan transaksi MySQL di AWS.
+
+### Persistensi dan pemulihan di AWS
+
+- Barang uji dengan ID `13` tetap memiliki data yang sama setelah container Catalog direstart. Endpoint `/health` kembali menunjukkan MySQL aktif.
+- Endpoint reservasi mengembalikan `200` sebelum gangguan, `503` saat Reservation berhenti, dan `200` setelah layanan dinyalakan kembali. Selama gangguan, Catalog tetap mengembalikan `200`.
+- Setelah pengujian, kedua container `v4` kembali sehat dan katalog dapat dibuka melalui preview Cloud9.
+
+[Output verifikasi](docs/evidence/outputs/week14-verification.json) dan [screenshot terminal](docs/evidence/06-week14-verification.jpg) mencatat hasil pemeriksaan. Pengujian dapat diulang dengan `python3 scripts/verify-week14.py` di EC2 proyek dengan kedua container aktif dan satu barang contoh berawalan `[UJI]`. Script me-restart Catalog dan menghentikan Reservation sebentar, lalu menyalakannya kembali. Jalankan ketika aplikasi sedang tidak digunakan.
 
 ## Docker dan MySQL/RDS
 
@@ -231,10 +239,12 @@ Script membuat tabel/data demo jika tanpa dump, lalu membuat akun runtime terbat
 
 ### Hasil deployment
 
-Bukti tersedia di [lampiran AWS](docs/Bukti_AWS_KostCycle.pdf). Folder [docs/evidence](docs/evidence/README.md) menyimpan screenshot asli dan hasil pemeriksaan EC2, dua image ECR, RDS, security group, status container, migrasi, 17 pemeriksaan HTTP, uji gangguan, serta log request antarlayanan. Tag kepemilikan AWS dihilangkan dari salinan metadata JSON untuk menjaga privasi. File SQL, password, cookie, token, kunci SSH, dan .env tidak disertakan.
+Bukti tersedia di [lampiran AWS Week 14](docs/Bukti_AWS_KostCycle_Week14.pdf). Folder [docs/evidence](docs/evidence/README.md) menyimpan screenshot asli dan hasil pemeriksaan EC2, ECR, RDS, security group, status container, 17 pemeriksaan HTTP, uji restart dan pemulihan, serta log request antarlayanan. Tag kepemilikan AWS dihilangkan dari salinan metadata JSON untuk menjaga privasi. File SQL, password, cookie, token, kunci SSH, dan `.env` tidak disertakan.
 
 ## Anggaran dan lab
 
-Proyek menggunakan satu EC2 khusus dan satu RDS kecil. Aktifkan compute hanya saat pengerjaan dan demo. Cloud9 disetel berhenti otomatis setelah 30 menit tidak aktif; ini perlu diperhatikan ketika demo. Deployment menggunakan EC2, ECR, dan RDS tanpa penambahan ALB, NAT Gateway, atau ECS. Pantau sisa kredit melalui panel Learner Lab karena angka pemakaian dapat terlambat diperbarui. Penyimpanan tetap dapat menimbulkan biaya meskipun compute berhenti.
+Proyek menggunakan satu EC2 khusus dan satu RDS kecil. Docker langsung di EC2 menjaga setup sederhana dan cukup untuk menjalankan dua layanan. ECS merupakan pilihan pengembangan untuk mengelola task dan pemulihan secara terpusat. Pada deployment ini, kedua layanan berbagi satu host dan satu database, sehingga gangguan terhadap host atau RDS dapat memengaruhi keduanya.
+
+Setelah demo dan pengambilan bukti selesai, hentikan EC2 KostCycle melalui konsol. Hentikan juga RDS `kostcycle-db` jika opsi stop tersedia di lab dan database sedang tidak digunakan. Periksa status kedua resource di konsol sebelum mengakhiri sesi. Simpan image ECR dan data selama diperlukan untuk penilaian. Penyimpanan tetap dapat memakai kredit meskipun compute berhenti. Pantau pemakaian di panel Learner Lab karena angkanya dapat terlambat diperbarui.
 
 Referensi: [ECR push image](https://docs.aws.amazon.com/AmazonECR/latest/userguide/docker-push-ecr-image.html), [ECR IAM](https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-push-iam.html), [RDS biaya](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_OnDemandDBInstances.html).
