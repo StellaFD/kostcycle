@@ -18,3 +18,5 @@ Alamat base_url pada smoke-v4.json adalah alamat loopback container tempat tes d
 Uji lanjutan pada 2 Desember 2026 mencatat perubahan waktu mulai container Catalog dan mendapati data barang uji yang sama sebelum dan sesudah restart. Saat Reservation dihentikan, pembacaan barang tetap `200` dan endpoint reservasi mengembalikan `503`. Endpoint reservasi kembali `200` sesudah layanan dinyalakan. [Output uji Week 14](outputs/week14-verification.json) memuat status dan waktu verifikasi.
 
 Demo dibatasi sesi AWS melalui preview Cloud9. Tidak ada port 8080 yang dibuka ke internet. RDS demo belum memakai enkripsi penyimpanan, backup otomatis, atau kewajiban TLS; data yang digunakan hanya contoh. Kredensial dan dump SQL tidak termasuk bukti.
+
+[Verifikasi rilis v5](rilis-v5.md) memuat hasil pemeriksaan HTTP, restart, dan pemulihan dari deployment EC2 terbaru, serta hasil uji kelayakan ECS dan CloudWatch.

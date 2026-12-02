@@ -45,14 +45,14 @@ Browser memakai HTTPS melalui preview Cloud9. Preview meneruskan koneksi ke port
 
 Versi `v4` memisahkan kode layanan ke `app/catalog.py` dan `app/reservation.py`. Setiap layanan mempunyai entrypoint dan target Docker sendiri. Image reservation tidak membawa kode katalog atau tampilan web. Keduanya dapat dibangun dan diperbarui secara terpisah melalui Compose.
 
-`v4` adalah label versi image yang digunakan pada deployment ini. Tag yang sama digunakan untuk pasangan image catalog dan reservation; masing-masing tetap mempunyai image dan digest sendiri. Tag bersifat immutable di ECR, sehingga build berikutnya menggunakan tag baru.
+Deployment EC2 saat ini memakai `v5`, termasuk tampilan dan foto katalog terbaru. Kedua image memakai tag versi yang sama dan memiliki digest masing-masing. Versi `v4` tersedia untuk rollback. Tag bersifat immutable di ECR, sehingga setiap build berikutnya menggunakan tag baru.
 
-Kedua image `v4` sudah dibangun dan di-push ke ECR private:
+Kedua image `v5` tersedia di ECR private.
 
 | Repository ECR | Tag |
 |---|---|
-| kostcycle-catalog | `v4` |
-| kostcycle-reservation | `v4` |
+| kostcycle-catalog | `v5` |
+| kostcycle-reservation | `v5` |
 
 Rancangan ini memakai dua layanan yang berkomunikasi melalui HTTP, dengan satu RDS MySQL bersama. Database bersama dipilih agar perubahan status barang dan reservasi tetap dalam satu transaksi. Konsekuensinya, pemisahan data belum penuh: kedua layanan masih bergantung pada skema yang sama, dan gangguan RDS memengaruhi keduanya. Satu EC2 juga masih menjadi titik kegagalan bersama.
 
@@ -74,7 +74,8 @@ Deployment menggunakan akun AWS Academy pada region `us-east-1`. EC2 dibuat mela
 | Backend katalog | Python, Flask, Gunicorn | Container catalog di EC2 lab |
 | Backend reservasi | Python, Flask, Gunicorn | Container reservation di EC2 lab |
 | Data | MySQL 8.4.11 | RDS private di lab |
-| Image | Dua image Docker versi v4 | Dua repository ECR private di lab |
+| Image | Dua image Docker versi v5 | Dua repository ECR private di lab |
+| Monitoring | CloudWatch Metrics dan log Docker | Metrik koneksi RDS dan log permintaan dari kedua container |
 | Source dan pemeriksaan kode | Git, GitHub Actions | Repository GitHub |
 
 Koneksi aplikasi dan data pada deployment menggunakan AWS lab. SQLite serta proses lokal hanya digunakan untuk pengembangan dan pengujian.
@@ -116,7 +117,7 @@ Pengujian mencakup CRUD, otorisasi, CSRF, validasi, reservasi sendiri/ganda, pem
 - Endpoint reservasi mengembalikan `200` sebelum gangguan, `503` saat Reservation berhenti, dan `200` setelah layanan dinyalakan kembali. Selama gangguan, Catalog tetap mengembalikan `200`.
 - Setelah pengujian, kedua container `v4` kembali sehat dan katalog dapat dibuka melalui preview Cloud9.
 
-[Output verifikasi](docs/evidence/outputs/week14-verification.json) dan [screenshot terminal](docs/evidence/06-week14-verification.jpg) mencatat hasil pemeriksaan. Pengujian dapat diulang dengan `python3 scripts/verify-week14.py` di EC2 proyek dengan kedua container aktif dan satu barang contoh berawalan `[UJI]`. Script me-restart Catalog dan menghentikan Reservation sebentar, lalu menyalakannya kembali. Jalankan ketika aplikasi sedang tidak digunakan.
+[Output v4](docs/evidence/outputs/week14-verification.json) dan [screenshot terminal](docs/evidence/06-week14-verification.jpg) mencatat uji awal. [Hasil deployment v5](docs/evidence/rilis-v5.md) mencatat pengujian ulang pada rilis terbaru, termasuk 17 pemeriksaan HTTP, persistensi setelah restart, dan pemulihan reservasi. Pengujian dapat diulang dengan `python3 scripts/verify-week14.py` di EC2 proyek dengan kedua container aktif dan satu barang contoh berawalan `[UJI]`. Script me-restart Catalog dan menghentikan Reservation sebentar, lalu menyalakannya kembali. Jalankan ketika aplikasi sedang tidak digunakan.
 
 ## Docker dan MySQL/RDS
 
@@ -136,8 +137,8 @@ Gunakan akun DB khusus dengan hak hanya pada `kostcycle.*`. `.env`, kunci SSH, t
 Pada EC2 Linux dengan Docker, konfigurasi `.env` serta kredensial AWS **sementara** dari lab. Gunakan IAM role yang sesuai jika tersedia; EC2 proyek tidak memiliki instance profile; tidak ada IAM role aplikasi baru yang dibuat. Push/pull menggunakan kredensial sementara yang dikelola Cloud9 untuk sesi `voclabs`. Aplikasi yang sudah berjalan tidak memerlukan kredensial AWS.
 
 ```bash
-bash scripts/publish-images.sh v5  # Pilih tag baru; v4 sudah immutable di ECR.
-bash scripts/deploy-ecr.sh v5
+bash scripts/publish-images.sh v6  # Gunakan tag baru untuk build berikutnya.
+bash scripts/deploy-ecr.sh v5     # Gunakan tag rilis yang ingin dijalankan.
 ```
 
 Script deployment menggunakan `127.0.0.1:8080` secara default. Pada deployment Cloud9 yang diuji, catalog terikat pada host port 8080 agar preview dapat meneruskan request; security group tetap tidak membuka 8080 dari internet. Script menjalankan catalog di port **8080**, reservation hanya di jaringan Docker, dan menyimpan container sebelumnya dalam keadaan berhenti untuk rollback. Script membersihkan token login Docker setelah selesai. Perubahan security group untuk akses demo dilakukan terpisah; RDS tetap private. Mode Compose tetap tersedia untuk lingkungan yang memiliki Docker Compose.
@@ -204,7 +205,7 @@ Arsitektur terdiri dari dua layanan pada EC2 dan satu RDS private. Image masing-
 
 Cloud9 `KostCycleIDE` menyediakan lingkungan pengembangan dan jalur preview terautentikasi. Compute aplikasi tetap satu EC2 Amazon Linux 2023 bertipe t3.small di Public Subnet1, LabVPC. Kedua backend berjalan dalam container berbeda pada EC2 yang sama; penyimpanan data berada pada RDS MySQL terpisah. Frontend disajikan oleh catalog, sehingga tidak memerlukan server frontend tambahan.
 
-Diagram menggambarkan komponen yang telah dijalankan pada versi v4. Garis HTTP dan MySQL menunjukkan alur aplikasi; jalur ECR dan IAM digunakan untuk pengelolaan deployment. Pemisahan layanan dilakukan pada proses, kode, image, dan jaringan Docker, sedangkan host EC2 dan skema database masih digunakan bersama.
+Diagram menggambarkan arsitektur deployment EC2 yang dipakai pada v4 dan v5. Garis HTTP dan MySQL menunjukkan alur aplikasi. Jalur ECR dan IAM digunakan untuk pengelolaan deployment. Katalog dan reservasi memiliki proses dan image terpisah serta berkomunikasi melalui satu jaringan Docker. Keduanya berbagi host EC2 dan skema MySQL.
 
 ### Alur request dan data
 
@@ -214,7 +215,7 @@ Diagram menggambarkan komponen yang telah dijalankan pada versi v4. Garis HTTP d
 4. Reservation memperbarui status barang dan reservasi dalam satu transaksi MySQL. Hasil kembali melalui catalog ke browser.
 5. ECR hanya terlibat saat distribusi image, bukan pada setiap request pengguna.
 
-### IAM dan jaringan v4
+### IAM dan jaringan deployment EC2
 
 | Bagian | Konfigurasi yang diperiksa |
 |---|---|
