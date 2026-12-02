@@ -9,13 +9,13 @@ Platform jual dan berbagi barang antarpenghuni kos. Barang lama, cerita baru.
 
 [Demo KostCycle melalui Cloud9](https://53d11ecee3fb4bd1b939f5dd1612dd54.vfs.cloud9.us-east-1.amazonaws.com/) memerlukan sesi AWS pemilik lingkungan. Buka sebagai tab sendiri, karena proteksi frame mencegah tampilan di dalam iframe IDE. EC2 berhenti otomatis setelah 30 menit Cloud9 tidak aktif.
 
-[CI berhasil untuk commit 3c5b2c9](https://github.com/StellaFD/kostcycle/actions/runs/45451460895): tes aplikasi dan build dua image.
+Hasil tes aplikasi dan build kedua image tersedia di [GitHub Actions](https://github.com/StellaFD/kostcycle/actions).
 
 ## Membuka demo AWS
 
 1. Masuk ke AWS Academy Learner Lab dan buka AWS Console dari sesi lab yang aktif.
-2. Buka lingkungan Cloud9 `KostCycleIDE` dan pastikan EC2 serta kedua container aplikasi berjalan.
-3. Buka [KostCycle](https://53d11ecee3fb4bd1b939f5dd1612dd54.vfs.cloud9.us-east-1.amazonaws.com/) pada tab tersendiri. Gunakan tombol akun demo Alya atau Bima untuk mencoba aplikasi dengan data contoh.
+2. Buka lingkungan Cloud9 `KostCycleIDE` dan biarkan tab IDE terbuka selama demo. Jika preview menampilkan `VFS connection does not exist`, buka kembali IDE lalu muat ulang preview.
+3. Buka [KostCycle](https://53d11ecee3fb4bd1b939f5dd1612dd54.vfs.cloud9.us-east-1.amazonaws.com/) pada tab tersendiri. Gunakan tombol akun demo Stella atau Florencia untuk mencoba aplikasi dengan data contoh.
 
 Browser memakai HTTPS melalui preview Cloud9. Preview meneruskan koneksi ke port `8080` pada EC2, lalu Docker memetakannya ke port `8000` milik catalog. Alamat IP publik EC2 dengan port 8080 tidak dapat digunakan untuk akses langsung karena port tersebut tidak dibuka dari internet.
 
@@ -98,7 +98,7 @@ python -m venv .venv
 
 Buka http://127.0.0.1:8001. Dua proses berjalan di port 8001 (catalog) dan 8002 (reservation). SQLite lokal digunakan hanya untuk pengembangan/pengujian. Tekan Ctrl+C untuk menghentikan keduanya.
 
-Data contoh lokal dibuat jika `SEED_DEMO=1` (default mode lokal). Akun Alya dan Bima tersedia melalui tombol akun demo. Email: `alya@demo.kostcycle` / `bima@demo.kostcycle`, kata sandi contoh: `KostCycleDemo!`. Jangan gunakan kredensial contoh atau data pribadi untuk deployment produksi.
+Data contoh lokal dibuat jika `SEED_DEMO=1` (default mode lokal). Akun Stella dan Florencia tersedia melalui tombol akun demo. Email: `stella@demo.kostcycle` / `florencia@demo.kostcycle`, kata sandi contoh: `KostCycleDemo!`. Jangan gunakan kredensial contoh atau data pribadi untuk deployment produksi.
 
 ## Pengujian
 

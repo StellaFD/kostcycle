@@ -81,7 +81,7 @@ def main():
         raise RuntimeError('Catalog restart or persistence check did not pass.')
 
     expect(client, '/api/auth/login', payload={
-        'email': 'alya@demo.kostcycle', 'password': 'KostCycleDemo!'
+        'email': 'stella@demo.kostcycle', 'password': 'KostCycleDemo!'
     })
     route = '/api/reservasi'
     expect(client, route)

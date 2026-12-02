@@ -16,7 +16,7 @@ def apps(tmp_path, monkeypatch):
     catalog.extensions['db_engine'].dispose()
     reservation.extensions['db_engine'].dispose()
 
-def login(app, who='alya'):
+def login(app, who='stella'):
     client = app.test_client()
     response = client.post('/api/auth/login', json={'email': f'{who}@demo.kostcycle', 'password': 'KostCycleDemo!'})
     assert response.status_code == 200
@@ -49,7 +49,7 @@ def payload(**changes):
 def test_catalog_crud_and_ownership(apps):
     catalog, _ = apps
     owner, token = login(catalog)
-    other, other_token = login(catalog, 'bima')
+    other, other_token = login(catalog, 'florencia')
     created = owner.post('/api/barang', json=payload(), headers=headers(token))
     assert created.status_code == 201
     item_id = created.json['item']['id']
@@ -72,13 +72,13 @@ def test_auth_csrf_and_internal_boundary(apps):
     assert client.post('/api/barang', json=payload()).status_code == 403
     assert client.post('/api/barang', json=payload(), headers=headers('wrong')).status_code == 403
     assert reservation.test_client().get('/api/reservasi').status_code == 403
-    assert catalog.test_client().post('/api/auth/login', json={'email':'alya@demo.kostcycle','password':'wrong'}).status_code == 401
+    assert catalog.test_client().post('/api/auth/login', json={'email':'stella@demo.kostcycle','password':'wrong'}).status_code == 401
     assert catalog.test_client().post('/api/auth/login', json=[]).status_code == 400
 
 def test_reserve_cancel_complete_and_history(apps):
     catalog, service = apps
     seller, st = login(catalog)
-    buyer, bt = login(catalog, 'bima')
+    buyer, bt = login(catalog, 'florencia')
     item_id = seller.post('/api/barang', json=payload(), headers=headers(st)).json['item']['id']
     r_seller, r_buyer = reservation_client(service, seller), reservation_client(service, buyer)
     assert r_seller.post('/api/reservasi', json={'item_id':item_id}, headers=headers(st)).status_code == 409
@@ -102,7 +102,7 @@ def test_reserve_cancel_complete_and_history(apps):
 def test_concurrent_reservation_has_exactly_one_winner(apps):
     catalog, service = apps
     seller, st = login(catalog)
-    buyer, bt = login(catalog, 'bima')
+    buyer, bt = login(catalog, 'florencia')
     third = catalog.test_client()
     registered = third.post('/api/auth/register', json={'name':'Citra Demo', 'email':'citra@demo.kostcycle', 'password':'DemoCitra123!'})
     ct = registered.json['csrf_token']

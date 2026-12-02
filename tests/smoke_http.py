@@ -20,7 +20,7 @@ def login(who):
 
 health = expect(requests.get(BASE+'/health', timeout=10), 200, 'catalog_health')
 assert health['database'] == os.getenv('EXPECTED_DATABASE', 'mysql'), health
-seller, buyer = login('alya'), login('bima')
+seller, buyer = login('stella'), login('florencia')
 data = {'name':'[UJI] Rak KostCycle','description':'Data pengujian koneksi AWS. Bukan penawaran nyata.',
         'category':'Furnitur','condition':'Baik','offer_type':'free','price':0,'location':'Area demo'}
 created = expect(seller.post(BASE+'/api/barang', json=data, timeout=10), 201, 'create_item')

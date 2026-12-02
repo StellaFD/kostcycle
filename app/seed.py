@@ -1,13 +1,18 @@
 from sqlalchemy import select
-from werkzeug.security import generate_password_hash
+from werkzeug.security import check_password_hash, generate_password_hash
 from .models import User, Item
 
 def seed(Session):
     with Session.begin() as db:
+        for old, old_name, new in [('alya', 'Alya Putri', 'Stella'), ('bima', 'Bima Pratama', 'Florencia')]:
+            account = db.scalar(select(User).where(User.email == old + '@demo.kostcycle'))
+            if account and account.name == old_name and check_password_hash(account.password_hash, 'KostCycleDemo!'):
+                account.name = new
+                account.email = new.lower() + '@demo.kostcycle'
         if db.scalar(select(User.id).limit(1)):
             return
-        users = [User(name='Alya Putri', email='alya@demo.kostcycle', password_hash=generate_password_hash('KostCycleDemo!')),
-                 User(name='Bima Pratama', email='bima@demo.kostcycle', password_hash=generate_password_hash('KostCycleDemo!'))]
+        users = [User(name='Stella', email='stella@demo.kostcycle', password_hash=generate_password_hash('KostCycleDemo!')),
+                 User(name='Florencia', email='florencia@demo.kostcycle', password_hash=generate_password_hash('KostCycleDemo!'))]
         db.add_all(users)
         db.flush()
         rows = [

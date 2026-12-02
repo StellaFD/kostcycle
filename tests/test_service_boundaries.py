@@ -50,7 +50,7 @@ def test_expired_internal_identity_is_rejected(apps):
 
 def test_proxy_forwards_signed_identity_without_browser_credentials(apps, monkeypatch, caplog):
     catalog, reservation = apps
-    client, csrf = login(catalog, 'bima')
+    client, csrf = login(catalog, 'florencia')
     internal = reservation.test_client()
     observed = {}
 

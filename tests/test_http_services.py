@@ -29,7 +29,7 @@ def test_two_http_services_and_failure_isolation(apps, monkeypatch):
         servers[0].server_close()
         client = requests.Session()
         response = client.post(base+'/api/auth/login', json={
-            'email': 'bima@demo.kostcycle', 'password': 'KostCycleDemo!'}, timeout=5)
+            'email': 'florencia@demo.kostcycle', 'password': 'KostCycleDemo!'}, timeout=5)
         assert response.status_code == 200
         assert client.get(base+'/api/reservasi', timeout=8).status_code == 503
         assert client.get(base+'/api/barang', timeout=5).status_code == 200
