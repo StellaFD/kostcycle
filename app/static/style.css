@@ -2,3 +2,20 @@
 
 /* Keep primary controls and product text readable at compact widths. */
 .chip,.select-box select,.form-field,.modal-subtitle,.notice,.detail-description,.how-grid p{font-size:14px}.hero p{font-size:16px}.card-meta,.card-location,.card-footer{font-size:12px}.card-footer .detail-label{font-size:12px}.results-head,.local-label{font-size:14px}.hero-note,.note-bottom small{font-size:12px}@media(max-width:760px){.nav,.account,.header-actions .btn,.chip,.select-box select,.form-field{font-size:14px}.card-title{font-size:16px;min-height:69px}.card-price{font-size:18px}.card-meta,.card-location,.card-footer{font-size:12px}.hero p{font-size:16px}.card-footer{flex-wrap:wrap}.results-head{font-size:14px}}
+
+.room-photo, .product-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.room-photo { border-radius: 18px; }
+.no-photo { color: #46594d; font-size: 14px; }
+.card-meta, .card-location, .card-footer { color: #526358; }
+button:focus-visible, a:focus-visible, select:focus-visible,
+.search-box:focus-within { outline: 3px solid #417453; outline-offset: 2px; }
+.card:focus-within { outline: 3px solid #417453; }
+@media (max-width: 760px) {
+  .hero-art { height: auto; aspect-ratio: 16 / 9; margin-top: 22px; }
+  .header nav { gap: clamp(10px, 4vw, 32px); }
+}

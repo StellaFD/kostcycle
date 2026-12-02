@@ -34,7 +34,7 @@ Browser memakai HTTPS melalui preview Cloud9. Preview meneruskan koneksi ke port
 - Reservasi, pembatalan, dan konfirmasi pengambilan oleh pemilik.
 - Pencegahan reservasi ganda memakai transaksi dan unique active_item_id.
 - Halaman Barang Saya dan Reservasi; data contoh untuk demonstrasi.
-- Tampilan responsif; ilustrasi SVG kategori (bukan foto barang asli).
+- Katalog responsif dengan foto contoh pada kartu dan detail barang demo.
 
 ## Dua layanan
 
@@ -192,7 +192,7 @@ Contoh body barang:
 
 ## Ruang lingkup
 
-KostCycle mencakup katalog barang, pengelolaan akun, reservasi, pembatalan, dan konfirmasi serah terima langsung. Data serta ilustrasi yang digunakan merupakan contoh. Transaksi pembayaran dan pengiriman berada di luar ruang lingkup proyek.
+KostCycle mencakup katalog barang, pengelolaan akun, reservasi, pembatalan, dan konfirmasi serah terima langsung. Data dan foto katalog digunakan untuk demonstrasi. Transaksi pembayaran dan pengiriman berada di luar ruang lingkup proyek.
 
 ## Arsitektur
 
