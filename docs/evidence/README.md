@@ -1,6 +1,8 @@
 # Bukti AWS KostCycle
 
-[Verifikasi rilis v6](rilis-v6.md) memuat hasil pengujian deployment terbaru dengan akun demo Stella dan Florencia.
+[Bukti AWS Week 14](../Bukti_AWS_KostCycle_Week14.pdf) memuat arsitektur aktual, hasil uji v6, grafik CloudWatch, dan log Docker Catalog dan Reservation. [Verifikasi rilis v6](rilis-v6.md) memuat hasil pengujian deployment dengan akun demo Stella dan Florencia.
+
+## Bukti pengujian awal
 
 Pemeriksaan dan pengambilan screenshot: 25 November 2026, sekitar 01.38-01.43 WIB. Semua resource berada di AWS Academy Learner Lab, region us-east-1. Pengambilan screenshot hanya membaca status dan hasil tes tersimpan.
 
@@ -13,7 +15,7 @@ Pemeriksaan dan pengambilan screenshot: 25 November 2026, sekitar 01.38-01.43 WI
 | [05-test-results.jpg](05-test-results.jpg) | Ringkasan 17 pemeriksaan HTTP MySQL dan uji gangguan yang tersimpan |
 | [06-week14-verification.jpg](06-week14-verification.jpg) | Barang uji tetap tersimpan setelah restart Catalog dan endpoint Reservation kembali `200` setelah gangguan |
 
-[Lampiran AWS Week 14](../Bukti_AWS_KostCycle_Week14.pdf) memuat bukti konfigurasi dan verifikasi. [Outputs](outputs/) memuat metadata dan hasil tes yang dapat dibaca langsung. Tag kepemilikan dihilangkan dari salinan JSON. Timestamp terminal menggunakan UTC, tujuh jam lebih lambat dari WIB.
+[Outputs](outputs/) memuat metadata dan hasil tes yang dapat dibaca langsung. Tag kepemilikan dihilangkan dari salinan JSON. Timestamp terminal menggunakan UTC, tujuh jam lebih lambat dari WIB.
 
 Alamat base_url pada smoke-v4.json adalah alamat loopback container tempat tes dijalankan; port host catalog adalah 8080. Hasil outage menunjukkan kondisi saat reservation sengaja dihentikan pada pengujian sebelumnya. Screenshot Docker terbaru menunjukkan kedua layanan telah kembali sehat.
 
